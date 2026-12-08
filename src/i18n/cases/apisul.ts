@@ -1,7 +1,6 @@
 import type { CaseData } from './types';
 
 import img1 from '@assets/pd/apisul/01.webp';
-import img1_1 from '@assets/pd/apisul/01-1.webp';
 import img2 from '@assets/pd/apisul/02.webp';
 import img3 from '@assets/pd/apisul/03.webp';
 import img5 from '@assets/pd/apisul/05.webp';
@@ -114,22 +113,69 @@ export const apisul: CaseData = {
       heading: { pt: 'Processo', en: 'Process' },
       paragraphs: {
         pt: [
-          'Como o problema envolvia cinco produtos separados e públicos com necessidades muito diferentes, o projeto começou pelo entendimento do ecossistema, antes de qualquer proposta de solução. O diagrama abaixo mostra as cinco etapas e os métodos usados em cada uma.',
+          'Como o problema envolvia cinco produtos separados e públicos com necessidades muito diferentes, o projeto começou pelo entendimento do ecossistema, antes de qualquer proposta de solução. Abaixo, as cinco etapas e os métodos usados em cada uma. O processo não foi linear: houve idas e voltas entre as etapas sempre que a pesquisa ou a validação pediam.',
         ],
         en: [
-          'With five separate products and audiences with very different needs, the project started by understanding the ecosystem before proposing any solution. The diagram below shows the five stages and the methods used in each.',
+          'With five separate products and audiences with very different needs, the project started by understanding the ecosystem before proposing any solution. Below are the five stages and the methods used in each. The process was not linear: we went back and forth between stages whenever research or validation called for it.',
         ],
       },
     },
     {
-      type: 'image',
-      image: {
-        src: img1_1,
-        alt: {
-          pt: 'Diagrama do processo em cinco etapas: empatia, definição, ideação, prototipação e teste, refino e resultado, com as ferramentas usadas em cada uma.',
-          en: 'Five stage process diagram covering empathy, definition, ideation, prototyping and testing, and refinement, with the methods used at each stage.',
+      type: 'process',
+      stages: [
+        {
+          title: { pt: 'Empatia', en: 'Empathy' },
+          methods: [
+            { pt: 'Desk research e benchmark', en: 'Desk research and benchmark' },
+            { pt: 'Entrevistas com executivos e time comercial', en: 'Interviews with executives and sales' },
+            { pt: 'Entrevistas com áreas de negócio e usuários internos', en: 'Interviews with business areas and internal users' },
+            { pt: 'Análise heurística', en: 'Heuristic analysis' },
+            { pt: 'Entrevistas com transportadoras', en: 'Interviews with carriers' },
+            { pt: 'Entrevistas com fundadores de insurtechs', en: 'Interviews with insurtech founders' },
+            { pt: 'Shadowing', en: 'Shadowing' },
+            { pt: 'Matriz CSD', en: 'CSD matrix' },
+            { pt: 'Mapa do ecossistema', en: 'Ecosystem map' },
+          ],
         },
-      },
+        {
+          title: { pt: 'Definição', en: 'Definition' },
+          methods: [
+            { pt: 'Proto personas', en: 'Proto personas' },
+            { pt: 'Mapa de empatia', en: 'Empathy map' },
+            { pt: 'Journey mapping', en: 'Journey mapping' },
+            { pt: 'Service blueprint', en: 'Service blueprint' },
+            { pt: 'How Might We e problem statement', en: 'How Might We and problem statement' },
+          ],
+        },
+        {
+          title: { pt: 'Ideação', en: 'Ideation' },
+          methods: [
+            { pt: 'Inception e feature mapping', en: 'Inception and feature mapping' },
+            { pt: 'Priorização de features (MoSCoW)', en: 'Feature prioritisation (MoSCoW)' },
+            { pt: 'Dados de uso (GA4)', en: 'Usage data (GA4)' },
+          ],
+        },
+        {
+          title: { pt: 'Prototipação e validação', en: 'Prototyping and validation' },
+          methods: [
+            { pt: 'Sitemap e user flow', en: 'Sitemap and user flow' },
+            { pt: 'Sketches e wireframes', en: 'Sketches and wireframes' },
+            { pt: 'Protótipo de baixa fidelidade', en: 'Low fidelity prototype' },
+            { pt: 'Style guide', en: 'Style guide' },
+            { pt: 'Protótipo de alta fidelidade', en: 'High fidelity prototype' },
+            { pt: 'Validação com usuários internos', en: 'Validation with internal users' },
+            { pt: 'Validação com transportadora cliente', en: 'Validation with a customer carrier' },
+          ],
+        },
+        {
+          title: { pt: 'Refino e resultado', en: 'Refinement and result' },
+          methods: [
+            { pt: 'Ajustes a partir da validação', en: 'Changes based on validation' },
+            { pt: 'Roadmap', en: 'Roadmap' },
+            { pt: 'Apresentação aos acionistas', en: 'Presentation to shareholders' },
+          ],
+        },
+      ],
     },
     {
       type: 'steps',

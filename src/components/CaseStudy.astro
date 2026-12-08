@@ -550,6 +550,110 @@ const backToTopLabel = lang === 'pt' ? 'Voltar ao topo' : 'Back to top';
             );
           }
 
+          // Processo: no desktop, diagrama com etapas, setas e retornos desenhados.
+          // Abaixo de 1024px (e para leitores de tela), lista vertical com os mesmos dados.
+          if (block.type === 'process') {
+            const loopsLabel = lang === 'pt' ? 'Retornos entre etapas' : 'Loops between stages';
+            const backTo = lang === 'pt' ? 'volta para' : 'goes back to';
+            const andWord = lang === 'pt' ? ' e ' : ' and ';
+            const gap = '1.5rem';
+            const line = 'border-dotted border-blue-gray/60';
+            const loops = (block.loops ?? []).map((loop) => {
+              const cols = [loop.from, ...loop.to];
+              const lo = Math.min(...cols);
+              const hi = Math.max(...cols);
+              const n = hi - lo + 1;
+              // Retorno para tras passa por baixo; para frente, por cima.
+              const below = loop.to.every((t) => t < loop.from);
+              const pos = (c: number) => (n > 1 ? ((c - lo) / (n - 1)) * 100 : 50);
+              return {
+                below,
+                gridColumn: `${lo + 1} / ${hi + 2}`,
+                // Margem de meia coluna nas pontas, para a linha partir do centro das etapas.
+                margin: `calc((100% - ${n - 1} * ${gap}) / ${2 * n})`,
+                ticks: cols.filter((c) => c !== lo && c !== hi).map(pos),
+                arrows: loop.to.map(pos),
+              };
+            });
+            const arrowSvg = (dir: 'up' | 'down' | 'right') => {
+              const rot = dir === 'up' ? 'rotate(-90deg)' : dir === 'down' ? 'rotate(90deg)' : 'none';
+              return `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform:${rot}"><path d="M3 1.5L7 5L3 8.5"/></svg>`;
+            };
+            return (
+              <section>
+                {/* Diagrama (desktop) */}
+                <div class="hidden lg:grid lg:grid-cols-5" style={`column-gap:${gap}`} aria-hidden="true" data-reveal>
+                  {loops.map((l) => (
+                    <div
+                      class={`relative h-10 ${l.below ? 'mt-0' : ''}`}
+                      style={`grid-column:${l.gridColumn};grid-row:${l.below ? 3 : 1};margin-inline:${l.margin}`}
+                    >
+                      <div class={`absolute inset-0 border-x ${l.below ? 'border-b rounded-b-xl' : 'border-t rounded-t-xl'} ${line}`}></div>
+                      {l.ticks.map((x) => (
+                        <div class={`absolute inset-y-0 border-l ${line}`} style={`left:${x}%`}></div>
+                      ))}
+                      {l.arrows.map((x) => (
+                        <span
+                          class={`absolute -translate-x-1/2 text-blue-gray ${l.below ? '-top-1' : '-bottom-1'}`}
+                          style={`left:${x}%`}
+                          set:html={arrowSvg(l.below ? 'up' : 'down')}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                  {block.stages.map((stage, i) => (
+                    <div class="relative" style={`grid-column:${i + 1};grid-row:2`}>
+                      <p class="flex min-h-[4rem] flex-col items-center justify-center rounded-2xl bg-cold-gray px-4 py-3 text-center text-background">
+                        <span class="text-xs opacity-70">{num(i)}</span>
+                        <span class="text-[0.9375rem] leading-6">{stage.title[lang]}</span>
+                      </p>
+                      {i < block.stages.length - 1 && (
+                        <span class="absolute left-full top-1/2 flex -translate-y-1/2 items-center text-blue-gray" style={`width:${gap}`}>
+                          <span class={`flex-1 border-t ${line}`}></span>
+                          <span class="-ml-1.5" set:html={arrowSvg('right')} />
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                  {block.stages.map((stage, i) => (
+                    <ul class="mt-8 space-y-3 text-center text-sm leading-5 text-blue-gray" style={`grid-column:${i + 1};grid-row:4`}>
+                      {stage.methods.map((m) => <li>{m[lang]}</li>)}
+                    </ul>
+                  ))}
+                </div>
+
+                {/* Lista (celular e tablet; no desktop, so para leitores de tela) */}
+                <ol class="lg:sr-only">
+                  {block.stages.map((stage, i) => (
+                    <li class="relative pb-10 pl-8 last:pb-0">
+                      {i < block.stages.length - 1 && (
+                        <span class={`absolute bottom-0 left-[0.6875rem] top-6 border-l ${line}`} aria-hidden="true"></span>
+                      )}
+                      <span class="absolute left-0 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-cold-gray text-[0.6875rem] text-background" aria-hidden="true">{i + 1}</span>
+                      <h3 class={`mb-4 ${itemTitle}`}><span class="sr-only">{num(i)} </span>{stage.title[lang]}</h3>
+                      <ul class="grid gap-x-8 gap-y-2 text-sm leading-6 text-blue-gray sm:grid-cols-2">
+                        {stage.methods.map((m) => <li>{m[lang]}</li>)}
+                      </ul>
+                    </li>
+                  ))}
+                </ol>
+                {block.loops && block.loops.length > 0 && (
+                  <div class="sr-only">
+                    <p class={`${eyebrow} mb-3`}>{loopsLabel}</p>
+                    <ul class="space-y-2 text-sm leading-6 text-cold-gray">
+                      {block.loops.map((loop) => (
+                        <li>
+                          {block.stages[loop.from].title[lang]} <span class="sr-only">{backTo}</span><span aria-hidden="true">→</span>{' '}
+                          {loop.to.map((t) => block.stages[t].title[lang]).join(andWord)}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </section>
+            );
+          }
+
           // Itens numerados na coluna de conteudo, alinhados ao texto das outras secoes.
           if (block.type === 'steps' && block.layout === 'grid') {
             return (

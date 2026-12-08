@@ -92,6 +92,13 @@ export type CaseBlock =
       /** icon: nome de um icone Feather disponivel no componente (layers, layout, user-check, target, trending-up, users). */
       items: { title: T; text: T; tag?: T; emphasis?: boolean; icon?: string }[];
     }
+  /** Processo em etapas com os metodos de cada uma e, opcionalmente, os retornos entre etapas. */
+  | {
+      type: 'process';
+      stages: { title: T; methods: T[] }[];
+      /** Retornos entre etapas, pelo indice da etapa (0 = primeira). */
+      loops?: { from: number; to: number[] }[];
+    }
   /** Abertura de capitulo. Os capitulos geram o indice no resumo. */
   | { type: 'chapter'; id: string; heading: T; text?: T }
   /** Achados principais em frases grandes, com explicacao abaixo. */
