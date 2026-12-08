@@ -22,7 +22,7 @@ export const apisul: CaseData = {
     segment: { pt: 'Transporte e Logística', en: 'Transport and Logistics' },
     client: 'Grupo Apisul',
     year: '2023',
-    role: { pt: 'Liderança do projeto, pesquisa e Product Design', en: 'Project lead, research and Product Design' },
+    role: { pt: 'Pesquisa e Product Design', en: 'Research and Product Design' },
     description: {
       pt: 'Visão integrada para cinco soluções de seguros, risco e logística do Grupo Apisul, construída com pesquisa e validação com usuários e apresentada aos acionistas.',
       en: 'An integrated vision for five Grupo Apisul insurance, risk and logistics services, built on research and user validation and presented to shareholders.',
@@ -36,7 +36,7 @@ export const apisul: CaseData = {
       pt: 'uma visão integrada.',
       en: 'one integrated vision.',
     },
-    tools: ['Figma', 'Miro', 'Typeform', 'Google Analytics'],
+    tools: ['Figma', 'Miro', 'Typeform', 'GA4'],
   },
 
   blocks: [
@@ -59,29 +59,29 @@ export const apisul: CaseData = {
         {
           label: { pt: 'Contexto', en: 'Context' },
           text: {
-            pt: 'Cinco soluções do Grupo Apisul funcionavam de forma separada, o que dificultava a contratação e a implantação e dispersava os dados dos clientes.',
-            en: 'Five Grupo Apisul services ran separately, which complicated purchasing and implementation and scattered customer data.',
+            pt: 'O Grupo Apisul tinha cinco soluções em plataformas separadas. Para o cliente, contratar e usar era complexo. Para a empresa, isso limitava a venda cruzada e dispersava os dados.',
+            en: 'Grupo Apisul had five services on separate platforms. For customers, buying and using them was complex. For the business, it limited cross selling and scattered customer data.',
           },
         },
         {
           label: { pt: 'O que fiz', en: 'What I did' },
           text: {
-            pt: 'Liderei o projeto do planejamento à apresentação aos acionistas: pesquisa, protótipo, validação e Style Guide. Diante de cinco soluções, priorizei o ApisulLog e o Integra, as plataformas com mais críticas de experiência. Na equipe, contei com o apoio de uma designer e de um especialista em design estratégico.',
-            en: 'I led the project from planning to the shareholder presentation: research, prototype, validation and the style guide. Faced with five services, I prioritised ApisulLog and Integra, the platforms with the most criticism on experience. The team also included a designer and a strategic design specialist.',
+            pt: 'Liderei o projeto do discovery à entrega da proposta aos acionistas. Conduzi a pesquisa em seis frentes, de executivos e usuários internos a transportadoras e fundadores de insurtechs, priorizei as plataformas mais críticas e desenhei a arquitetura e o protótipo da visão integrada, validado com usuários, para orientar a decisão.',
+            en: 'I led the project from discovery to delivering the proposal to shareholders. I ran research on six fronts, from executives and internal users to carriers and insurtech founders, prioritised the most critical platforms and designed the architecture and prototype of the integrated vision, validated with users, to guide the decision.',
           },
         },
         {
           label: { pt: 'Resultado', en: 'Outcome' },
           text: {
-            pt: 'Um protótipo e uma visão integrada apresentados aos acionistas, dos quais saíram a modernização do ApisulLog e do Integra e o Portal do Cliente.',
-            en: 'A prototype and an integrated vision presented to shareholders, which led to the modernisation of ApisulLog and Integra and to the Customer Portal.',
+            pt: 'O protótipo se tornou a base da decisão dos acionistas, que definiram dois projetos a partir dele: o novo Portal do Cliente e a modernização do ApisulLog e do Integra.',
+            en: 'The prototype became the basis for the shareholders\' decision, and they defined two projects from it: the new Customer Portal and the modernisation of ApisulLog and Integra.',
           },
         },
       ],
       facts: [
         { value: '+10', label: { pt: 'transportadoras entrevistadas, de pequeno a grande porte', en: 'carriers interviewed, from small to large' } },
         { value: '5', label: { pt: 'soluções mapeadas e analisadas na pesquisa', en: 'services mapped and analysed in the research' } },
-        { value: '3', label: { pt: 'sessões de validação, duas com equipes internas e uma com uma transportadora cliente', en: 'validation sessions, two with internal teams and one with a customer carrier' } },
+        { value: '3', label: { pt: 'sessões de validação, com equipes internas e uma transportadora cliente', en: 'validation sessions, with internal teams and a customer carrier' } },
       ],
     },
 
@@ -135,8 +135,8 @@ export const apisul: CaseData = {
       type: 'steps',
       heading: { pt: 'Como a pesquisa foi feita', en: 'How the research was done' },
       intro: {
-        pt: 'A pesquisa seguiu esta ordem, do contexto do negócio ao uso real das plataformas.',
-        en: 'The research followed this order, from business context to how the platforms were actually used.',
+        pt: 'A pesquisa combinou entrevistas com quatro públicos, uma análise heurística e shadowing, indo do contexto do negócio ao uso real das plataformas.',
+        en: 'The research combined interviews with four audiences, a heuristic review and shadowing, moving from business context to how the platforms were actually used.',
       },
       layout: 'grid',
       items: [
@@ -148,22 +148,22 @@ export const apisul: CaseData = {
           },
         },
         {
-          title: { pt: 'Áreas de negócio e operadores', en: 'Business areas and operators' },
+          title: { pt: 'Áreas de negócio e usuários internos', en: 'Business areas and internal users' },
           text: {
-            pt: 'Seguros, sinistros, logística, risco e meios de pagamento. Cada equipe apresentou sua plataforma, as dificuldades e as oportunidades, e os operadores contaram as travas do dia a dia.',
-            en: 'Insurance, claims, logistics, risk and payments. Each team walked through its platform, difficulties and opportunities, and operators described their daily obstacles.',
+            pt: 'Para entender como funcionava cada área de negócio (seguros, sinistros, logística, risco e meios de pagamento) e, depois, como essa visão era operada em cada plataforma. As áreas apresentaram seus desafios e oportunidades, e quem usava as plataformas no dia a dia mostrou onde o trabalho travava.',
+            en: 'To understand how each business area worked (insurance, claims, logistics, risk and payments) and then how that vision was put into practice on each platform. The areas presented their challenges and opportunities, and the people who used the platforms every day showed where work got stuck.',
           },
         },
         {
           tag: { pt: 'Em paralelo', en: 'In parallel' },
           title: { pt: 'Análise heurística do ApisulLog', en: 'Heuristic review of ApisulLog' },
           text: {
-            pt: 'Feita no ApisulLog, a plataforma com mais críticas de experiência e usabilidade. Como ela tem muitas funcionalidades, analisamos apenas as mais usadas na operação, com um framework no Miro que cruzava cada heurística com cada tela.',
-            en: 'Done on ApisulLog, the platform with the most criticism on experience and usability. Since it has a great many features, we analysed only those most used by operations, with a framework in Miro that checked every heuristic against every screen.',
+            pt: 'Tomamos como base o ApisulLog, a plataforma com mais críticas de experiência e usabilidade. Como ela tinha muitas funcionalidades, analisamos apenas as mais usadas na operação, com um framework no Miro que cruzava cada heurística com cada tela.',
+            en: 'We used ApisulLog as the basis, the platform with the most criticism on experience and usability. Since it had a great many features, we analysed only those most used by operations, with a framework in Miro that checked every heuristic against every screen.',
           },
         },
         {
-          title: { pt: 'Entrevistas com transportadoras', en: 'Interviews with carriers' },
+          title: { pt: 'Transportadoras', en: 'Carriers' },
           text: {
             pt: 'Clientes de pequeno a grande porte. Os embarcadores não puderam ser entrevistados, e para eles partimos do conhecimento de operadores e coordenadores da Apisul.',
             en: 'Customers from small to large. Shippers could not be interviewed, so for them we drew on the knowledge of Apisul operators and coordinators.',
@@ -172,8 +172,8 @@ export const apisul: CaseData = {
         {
           title: { pt: 'Fundadores de insurtechs', en: 'Insurtech founders' },
           text: {
-            pt: 'Entrevistas com fundadores de insurtechs consagradas, em busca de inspiração e referências de inovação no mercado.',
-            en: 'Interviews with founders of established insurtechs, looking for inspiration and examples of innovation in the market.',
+            pt: 'Para buscar inspiração e referências de inovação no mercado com fundadores de insurtechs consagradas.',
+            en: 'To find inspiration and examples of innovation in the market with founders of established insurtechs.',
           },
         },
         {
@@ -195,22 +195,22 @@ export const apisul: CaseData = {
       items: [
         {
           title: {
-            pt: 'Os clientes não tinham acesso direto aos próprios dados',
-            en: 'Customers had no direct access to their own data',
+            pt: 'Os clientes não encontravam todos os próprios dados nas plataformas',
+            en: 'Customers could not find all their own data on the platforms',
           },
           text: {
-            pt: 'Para acessar os próprios dados de logística, risco e seguros, os clientes dependiam de relatórios mensais ou precisavam solicitar a informação toda vez que ela era necessária.',
-            en: 'To review logistics, risk or insurance information, customers depended on monthly reports or had to request the data each time they needed it.',
+            pt: 'Os clientes acompanhavam os dados da operação nas plataformas, mas dashboards, análises, apólices, boletos e relatórios não estavam disponíveis ali. Para obtê-los, esperavam envios mensais ou precisavam solicitar a informação toda vez que ela era necessária.',
+            en: 'Customers could follow operational data on the platforms, but dashboards, analytics, policies, invoices and reports were not available there. To get them, they waited for monthly deliveries or had to request the information each time they needed it.',
           },
         },
         {
           title: {
-            pt: 'Os clientes querem usar os próprios dados para reduzir custos',
-            en: 'Customers want to use their own data to cut costs',
+            pt: 'Os clientes queriam ver os dados integrados e analisá-los',
+            en: 'Customers wanted to see their data together and analyse it',
           },
           text: {
-            pt: 'Mais do que consultar os próprios dados, os clientes querem cruzá-los e analisá-los para entender onde a operação pode melhorar e como reduzir custos com combustível, atrasos e tempo de veículo parado. A expectativa é que os sistemas digitais ajudem nessa leitura de forma prática.',
-            en: 'Beyond viewing their own data, customers want to cross reference and analyse it to see where the operation can improve and how to cut costs related to fuel, delays and vehicle downtime. They expect digital systems to support that analysis in a practical way.',
+            pt: 'Os clientes que contratavam mais de uma solução da Apisul queriam ver essas informações integradas. Além de consultar os próprios dados, os clientes gostariam de cruzá-los e analisá-los para entender onde a operação podia melhorar e como reduzir custos, como os de combustível, atrasos e tempo de veículo parado.',
+            en: 'Customers who used more than one Apisul solution wanted to see that information together. Beyond viewing their own data, customers wished to cross reference and analyse it to see where the operation could improve and how to cut costs, such as those from fuel, delays and vehicle downtime.',
           },
         },
       ],

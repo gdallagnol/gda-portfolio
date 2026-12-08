@@ -385,11 +385,11 @@ const backToTopLabel = lang === 'pt' ? 'Voltar ao topo' : 'Back to top';
                   ))}
                 </div>
                 {block.facts && (
-                  <ul class="mt-12 grid items-start gap-8 sm:grid-cols-3">
+                  <ul class="mt-12 grid items-start gap-8 border-t border-cold-gray/15 pt-10 md:grid-cols-3 md:gap-12">
                     {block.facts.map((fact) => (
                       <li class="flex flex-col gap-2">
                         <p class={`${dataValue} text-cold-gray`}>{tr(fact.value)}</p>
-                        <p class="text-blue-gray leading-6">{fact.label[lang]}</p>
+                        <p class="max-w-[32ch] text-sm leading-6 text-blue-gray">{fact.label[lang]}</p>
                       </li>
                     ))}
                   </ul>
