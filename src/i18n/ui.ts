@@ -7,11 +7,11 @@ export const defaultLang = 'pt';
 
 export const ui = {
   pt: {
-    'meta.description': 'Portfólio de Gabi Dall\'Agnol, Product Designer com base em UX Research e Service Design. Produto digital, pesquisa, design de serviços e identidade visual.',
-    'meta.keywords': 'Designer, Product Designer, Product Design, UX, UX Research, Service Design, Branding, Portfólio, Gabi Dall\'Agnol, Design Gráfico',
+    'meta.description': 'Portfólio de Gabi Dall\'Agnol, Product Designer com base em UX Research e Service Design. Produto digital, pesquisa e design de serviços.',
+    'meta.keywords': 'Designer, Product Designer, Product Design, UX, UX Research, Service Design, Portfólio, Gabi Dall\'Agnol',
     'meta.locale': 'pt_BR',
 
-    'header.role': 'Designer',
+    'header.role': 'Product Designer',
     'copy.success': 'E-mail copiado!',
 
     'footer.cta': 'Vamos conversar?',
@@ -20,7 +20,7 @@ export const ui = {
     'home.title.2': 'conexões entre',
     'home.title.3': 'pessoas, negócios e soluções estratégicas.',
 
-    'tabs.product': 'PRODUCT DESIGN',
+    'tabs.product': 'Cases selecionados',
     'tabs.branding': 'BRANDING',
 
     'about.title': 'Sobre',
@@ -47,11 +47,11 @@ export const ui = {
     'skip': 'Ir para o conteúdo',
   },
   en: {
-    'meta.description': 'Portfolio of Gabi Dall\'Agnol, a Product Designer with a background in UX research and service design. Digital products, research, service design, and visual identity.',
-    'meta.keywords': 'Designer, Product Designer, Product Design, UX, UX Research, Service Design, Branding, Portfolio, Gabi Dall\'Agnol, Graphic Design',
+    'meta.description': 'Portfolio of Gabi Dall\'Agnol, a Product Designer with a background in UX research and service design. Digital products, research and service design.',
+    'meta.keywords': 'Designer, Product Designer, Product Design, UX, UX Research, Service Design, Portfolio, Gabi Dall\'Agnol',
     'meta.locale': 'en_US',
 
-    'header.role': 'Designer',
+    'header.role': 'Product Designer',
     'copy.success': 'Email copied!',
 
     'footer.cta': 'Let\'s talk?',
@@ -60,7 +60,7 @@ export const ui = {
     'home.title.2': 'connections between',
     'home.title.3': 'people, business and strategic solutions.',
 
-    'tabs.product': 'PRODUCT DESIGN',
+    'tabs.product': 'Selected case studies',
     'tabs.branding': 'BRANDING',
 
     'about.title': 'About',

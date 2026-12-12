@@ -43,8 +43,8 @@ export const productDesign: Project[] = [
     image: pd1Apisul,
     client: 'Grupo Apisul',
     tags: {
-      pt: 'Pesquisa | Estratégia | UX & UI | B2B',
-      en: 'Research | Strategy | UX & UI | B2B',
+      pt: 'UX e UI | Plataforma web | Desktop | B2B',
+      en: 'UX and UI | Web platform | Desktop | B2B',
     },
     headline: {
       pt: 'Cinco soluções, uma visão: pesquisa e protótipo para integrar o ecossistema Apisul.',
@@ -57,8 +57,8 @@ export const productDesign: Project[] = [
     image: pd4,
     client: 'Grupo Apisul',
     tags: {
-      pt: 'Produto | UX & UI | Plataforma | B2B',
-      en: 'Product | UX & UI | Platform | B2B',
+      pt: 'UX e UI | Portal do cliente | Desktop e mobile | B2B',
+      en: 'UX and UI | Customer portal | Desktop and mobile | B2B',
     },
     headline: {
       pt: 'Um portal que reúne indicadores, documentos e suporte para o cliente.',
@@ -71,8 +71,8 @@ export const productDesign: Project[] = [
     image: pd2,
     client: 'Mais Nítido',
     tags: {
-      pt: 'Pesquisa | UX & UI | Plataforma | B2B',
-      en: 'Research | UX & UI | Platform | B2B',
+      pt: 'UX e UI | Plataforma de mentoria | B2B',
+      en: 'UX and UI | Mentoring platform | B2B',
     },
     headline: {
       pt: 'Uma plataforma de mentoria que conecta pessoas por compatibilidade.',
@@ -85,8 +85,8 @@ export const productDesign: Project[] = [
     image: pd3,
     client: 'DBC',
     tags: {
-      pt: 'UI | Website Desktop & Mobile',
-      en: 'UI | Desktop & Mobile Website',
+      pt: 'UI | Site institucional | Desktop e mobile',
+      en: 'UI | Corporate website | Desktop and mobile',
     },
     headline: {
       pt: 'Site para apresentar o novo posicionamento e marca de uma empresa de TI.',

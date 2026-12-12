@@ -1,17 +1,7 @@
-import { Root, List, Trigger, Content } from '@radix-ui/react-tabs';
-import { productDesign, branding, type Project } from '@i18n/projects';
+import { productDesign, type Project } from '@i18n/projects';
 import { ui, defaultLang } from '@i18n/ui';
 
 type Lang = keyof typeof ui;
-
-// Sublinhado da aba ativa cresce da esquerda para a direita ao trocar de aba.
-const triggerClass =
-  'relative px-2 pb-1 transition-colors duration-200 hover:text-blue-black data-[state=active]:text-blue-black ' +
-  "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-blue-black after:content-[''] after:origin-left after:scale-x-0 after:transition-transform after:duration-300 after:ease-out " +
-  'data-[state=active]:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none';
-
-const contentClass =
-  'mt-10 space-y-20 data-[state=inactive]:animate-fadeOut data-[state=inactive]:hidden data-[state=active]:animate-fadeIn';
 
 function localize(path: string, lang: Lang) {
   return lang === defaultLang ? path : `/${lang}${path}`;
@@ -56,7 +46,11 @@ function Card({ project, lang }: { project: Project; lang: Lang }) {
 
   const text = (
     <>
-      <p className="text-blue-gray text-sm">{project.tags[lang]}</p>
+      <p className="flex flex-wrap gap-x-5 gap-y-1 text-blue-gray text-sm">
+        {project.tags[lang].split('|').map((tag) => (
+          <span key={tag}>{tag.trim()}</span>
+        ))}
+      </p>
       <p className="text-blue-gray text-lg font-light">{project.client}</p>
       <p className="text-cold-gray text-2xl font-light">{project.headline[lang]}</p>
     </>
@@ -82,43 +76,27 @@ function Card({ project, lang }: { project: Project; lang: Lang }) {
   );
 }
 
+/**
+ * Lista de projetos da home. Mostra so Product Design.
+ * Os cases de branding continuam publicados e acessiveis por link direto,
+ * mas saem da home para manter o foco em UX, pesquisa e Service Design.
+ */
 export function Tabs({ lang = defaultLang }: { lang?: Lang }) {
-  const t = (key: 'tabs.product' | 'tabs.branding') => ui[lang][key] ?? ui[defaultLang][key];
-
-  const [first, ...rest] = branding;
-  const pairs: Project[][] = [];
-  for (let i = 0; i < rest.length; i += 2) {
-    pairs.push(rest.slice(i, i + 2));
-  }
+  const title = ui[lang]['tabs.product'] ?? ui[defaultLang]['tabs.product'];
 
   return (
-    <Root defaultValue="tab1">
-      <List className="inline-flex h-9 items-center justify-center text-blue-gray gap-6" aria-label="Projetos">
-        <Trigger className={triggerClass} value="tab1">
-          {t('tabs.product')}
-        </Trigger>
-        <Trigger className={triggerClass} value="tab2">
-          {t('tabs.branding')}
-        </Trigger>
-      </List>
-
-      <Content className={contentClass} value="tab1">
+    <section aria-labelledby="projects-title">
+      <h2 id="projects-title" className="flex items-center gap-2 text-base text-blue-gray">
+        {title}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          <path d="M12 5v14M6 13l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </h2>
+      <div className="mt-10 space-y-20">
         {productDesign.map((project) => (
           <Card key={project.id} project={project} lang={lang} />
         ))}
-      </Content>
-
-      <Content className={contentClass} value="tab2">
-        <Card project={first} lang={lang} />
-
-        {pairs.map((pair) => (
-          <div key={pair[0].id} className="flex flex-col gap-20 md:flex-row md:gap-6 md:justify-between">
-            {pair.map((project) => (
-              <Card key={project.id} project={project} lang={lang} />
-            ))}
-          </div>
-        ))}
-      </Content>
-    </Root>
+      </div>
+    </section>
   );
 }
